@@ -19,6 +19,13 @@ class AgentController extends Controller
             'resume' => 'required|file|mimes:pdf,doc,docx,txt'
         ]);
 
+        // Only one resume should exist at a time for the demo; clear previous uploads.
+        $existing = Storage::files('resumes');
+
+        if (!empty($existing)) {
+            Storage::delete($existing);
+        }
+
         $file = $request->file('resume');
 
         // Store as a fixed file name for simplicity
