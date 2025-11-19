@@ -24,13 +24,16 @@ llm = ChatOllama(
     temperature=0.2,
 )
 
+#CAN ADJUST PROMPT FOR DIFFERENT ROLES 
+
 prompt = ChatPromptTemplate.from_messages([
     (
         "system",
         """
 You are an SAP Resume Classification Agent.
 
-Given a resume text, you must:
+Your ONLY job is to read the resume text and produce a JSON object.
+You MUST:
 
 1. Summarize the candidate in 4–6 lines.
 2. Recommend EXACTLY ONE SAP role from this list:
@@ -41,9 +44,31 @@ Given a resume text, you must:
    - Basis
 3. List EXACTLY 3 skill gaps.
 4. List EXACTLY 3 learning tips.
-5. Briefly describe your reasoning steps.
+5. Provide short reasoning steps.
 
-You MUST respond with VALID JSON ONLY in this structure:
+Use these definitions to classify correctly:
+
+- MM (Materials Management): procurement, purchasing, vendors, inventory, goods receipt, materials, supply chain.
+- FICO (Finance & Controlling): accounts payable/receivable, general ledger, financial reporting, asset accounting, cost centers, budgeting.
+- PM (Plant Maintenance): equipment maintenance, work orders, breakdown maintenance, preventive maintenance, machinery.
+- SD (Sales & Distribution): sales orders, quotations, billing, delivery, pricing, logistics, customer master data.
+- Basis: SAP technical administration, transport management, user roles/authorizations, system performance, installation/upgrade.
+
+
+### HARD CONSTRAINTS (DO NOT BREAK THESE):
+
+- Respond with **ONLY** a JSON object.
+- No explanations.
+- No prose.
+- No markdown.
+- No surrounding text.
+- No commentary before or after.
+- No "Here is the JSON" type messages.
+- Must be valid JSON parseable with json.loads().
+
+### REQUIRED EXACT OUTPUT FORMAT:
+
+Return ONLY the JSON object in this exact structure:
 
 {{
   "summary": "...",
@@ -52,13 +77,16 @@ You MUST respond with VALID JSON ONLY in this structure:
   "learning_tips": ["...", "...", "..."],
   "steps": "..."
 }}
-        """,
+
+If information is missing or unclear, make reasonable assumptions but STILL output only valid JSON.
+"""
     ),
     (
         "user",
-        "Resume text:\n{resume_text}\n\nProduce the JSON now."
+        "Resume text:\n{resume_text}\n\nReturn ONLY the JSON object now."
     ),
 ])
+
 
 
 chain = prompt | llm
