@@ -42,7 +42,7 @@ You MUST:
    - PM
    - SD
    - Basis
-3. List EXACTLY 3 skill gaps.
+3. List EXACTLY 3 skill gaps MUST be specific abilities the candidate lacks.
 4. List EXACTLY 3 learning tips.
 5. Provide short reasoning steps.
 
