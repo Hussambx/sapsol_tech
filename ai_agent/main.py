@@ -75,7 +75,6 @@ Return ONLY the JSON object in this exact structure:
   "recommended_role": "MM | FICO | PM | SD | Basis",
   "skill_gaps": ["...", "...", "..."],
   "learning_tips": ["...", "...", "..."],
-  "steps": "..."
 }}
 
 If information is missing or unclear, make reasonable assumptions but STILL output only valid JSON.

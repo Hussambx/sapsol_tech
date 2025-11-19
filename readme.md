@@ -77,7 +77,6 @@ Returns:
   "recommended_role": "MM",
   "skill_gaps": ["..."],
   "learning_tips": ["..."],
-  "steps": "..."
 }
 
 🧠 Architecture Notes
