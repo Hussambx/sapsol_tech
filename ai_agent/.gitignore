@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+*.log
+
+# FastAPI
+*.db
+
+# LangChain / Ollama
+model/
+*.gguf
+
+# VSCode
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
